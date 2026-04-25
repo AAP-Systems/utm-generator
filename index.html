@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UTM Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --bg: #F5F1EA;
+      --ink: #2A2520;
+      --ink-soft: rgba(42, 37, 32, 0.55);
+      --line: rgba(42, 37, 32, 0.18);
+      --accent: #C8923D;
+      --accent-dark: #A87826;
+      --surface: #FBF8F2;
+    }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Instrument Sans', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 64px 24px;
+    }
+
+    main {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 56px;
+      text-align: left;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      margin: 0 0 16px;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-weight: 400;
+      font-size: 52px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+
+    .subtitle {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 18px;
+      color: var(--ink-soft);
+      margin: 0;
+      max-width: 480px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    label .optional {
+      color: var(--ink-soft);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      margin-left: 6px;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink);
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 0;
+      width: 100%;
+      transition: border-color 0.2s ease;
+      border-radius: 0;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-bottom-color: var(--accent);
+    }
+
+    select {
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%232A2520' stroke-width='1.5' d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 4px center;
+      padding-right: 24px;
+      cursor: pointer;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: none;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--surface);
+      padding: 18px 28px;
+      font-weight: 500;
+      margin-top: 8px;
+      align-self: flex-start;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .result {
+      margin-top: 56px;
+      padding-top: 40px;
+      border-top: 1px solid var(--line);
+      display: none;
+    }
+
+    .result.visible { display: block; }
+
+    .result-label {
+      font-family: 'Fraunces', Georgia, serif;
+      font-style: italic;
+      font-size: 20px;
+      margin: 0 0 16px;
+      color: var(--ink);
+    }
+
+    textarea {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 96px;
+      word-break: break-all;
+      font-family: 'Instrument Sans', monospace;
+    }
+
+    .copy-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    .btn-copy {
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      font-weight: 500;
+    }
+
+    .btn-copy:hover {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .btn-copy.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+    }
+
+    .error {
+      color: #A8421F;
+      font-size: 13px;
+      margin-top: 4px;
+      min-height: 18px;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 40px 20px; }
+      h1 { font-size: 38px; }
+      header { margin-bottom: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Marketing toolkit</p>
+      <h1>UTM Generator</h1>
+      <p class="subtitle">Construiește linkuri trasabile pentru campaniile tale, fără să-ți murdărești mâinile cu sintaxa.</p>
+    </header>
+
+    <form id="utm-form" novalidate>
+      <div class="field">
+        <label for="url">URL de bază</label>
+        <input type="url" id="url" name="url" placeholder="https://my.allaboutparenting.ro" required />
+      </div>
+
+      <div class="field">
+        <label for="source">utm_source</label>
+        <select id="source" name="source" required>
+          <option value="facebook">facebook</option>
+          <option value="instagram">instagram</option>
+          <option value="google">google</option>
+          <option value="email">email</option>
+          <option value="tiktok">tiktok</option>
+          <option value="youtube">youtube</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="medium">utm_medium</label>
+        <select id="medium" name="medium" required>
+          <option value="cpc">cpc</option>
+          <option value="social">social</option>
+          <option value="email">email</option>
+          <option value="organic">organic</option>
+          <option value="referral">referral</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="campaign">utm_campaign</label>
+        <input type="text" id="campaign" name="campaign" placeholder="black-friday-2026" required />
+      </div>
+
+      <div class="field">
+        <label for="content">utm_content <span class="optional">opțional</span></label>
+        <input type="text" id="content" name="content" placeholder="banner-top, varianta-A..." />
+      </div>
+
+      <p class="error" id="error" aria-live="polite"></p>
+
+      <button type="submit" class="btn-primary">Generează link</button>
+    </form>
+
+    <section class="result" id="result" aria-live="polite">
+      <p class="result-label">Linkul tău</p>
+      <textarea id="output" readonly></textarea>
+      <div class="copy-row">
+        <button type="button" class="btn-copy" id="copy-btn">Copiază</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('utm-form');
+    const errorEl = document.getElementById('error');
+    const resultEl = document.getElementById('result');
+    const outputEl = document.getElementById('output');
+    const copyBtn = document.getElementById('copy-btn');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorEl.textContent = '';
+
+      const rawUrl = document.getElementById('url').value.trim();
+      const source = document.getElementById('source').value;
+      const medium = document.getElementById('medium').value;
+      const campaign = document.getElementById('campaign').value.trim();
+      const content = document.getElementById('content').value.trim();
+
+      if (!rawUrl) {
+        errorEl.textContent = 'URL-ul de bază este obligatoriu.';
+        return;
+      }
+      if (!campaign) {
+        errorEl.textContent = 'Numele campaniei este obligatoriu.';
+        return;
+      }
+
+      let url;
+      try {
+        url = new URL(rawUrl);
+      } catch {
+        errorEl.textContent = 'URL invalid. Include și https://';
+        return;
+      }
+
+      url.searchParams.set('utm_source', source);
+      url.searchParams.set('utm_medium', medium);
+      url.searchParams.set('utm_campaign', campaign);
+      if (content) url.searchParams.set('utm_content', content);
+
+      outputEl.value = url.toString();
+      resultEl.classList.add('visible');
+      copyBtn.textContent = 'Copiază';
+      copyBtn.classList.remove('copied');
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      if (!outputEl.value) return;
+      try {
+        await navigator.clipboard.writeText(outputEl.value);
+        copyBtn.textContent = 'Copiat ✓';
+        copyBtn.classList.add('copied');
+        setTimeout(() => {
+          copyBtn.textContent = 'Copiază';
+          copyBtn.classList.remove('copied');
+        }, 2000);
+      } catch {
+        outputEl.select();
+        document.execCommand('copy');
+        copyBtn.textContent = 'Copiat ✓';
+        copyBtn.classList.add('copied');
+      }
+    });
+  </script>
+</body>
+</html>
