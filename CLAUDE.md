@@ -27,6 +27,7 @@ Generates UTM-tagged URLs by appending `utm_source`, `utm_medium`, `utm_campaign
 - Înainte de modificări mari (peste 20 de linii), arată-mi un plan scurt.
 - Nu adăuga librării sau dependențe noi fără să mă întrebi.
 - Dacă propui o soluție alternativă față de cea pe care am cerut-o, explică-mi de ce.
+- După fiecare modificare acceptată de mine, fă automat `git add .` și `git commit` cu un mesaj descriptiv în română care să reflecte ce s-a modificat. Mesajul să fie scurt (max 70 caractere) și clar.
 
 ## When making changes
 
